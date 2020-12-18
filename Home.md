@@ -1,7 +1,7 @@
 # Branch overview
 
 * `cygwin/master` auto-syncs with cygwin upstream
-* For every cygwin release we have branch named `msys2-X_X_X-release` which starts at the upstream release with our patches on top
+* For every cygwin release we have a branch named `msys2-X_X_X-release` which starts at the upstream release with our patches on top
 * The current default branch is the one used for creating the pacman package and development happens there.
 
 ## New changes to an existing release
