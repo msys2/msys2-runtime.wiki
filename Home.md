@@ -12,7 +12,7 @@
 ## Rebase on top of a new cygwin release
 
 * Checkout out the upstream release tag `git checkout cygwin-X_Y_Z-release`
-* Create a new branch `git checkout-b msys2-X_Y_Z-release` and push it
+* Create a new branch `git checkout -b msys2-X_Y_Z-release` and push it
 * Create a new branch `git checkout -b msys2-X_Y_Z-release-wip`
 * Cherry pick the patches from the old release branch over `git cherry-pick cygwin-A_B_C-release..msys2-A_B_C-release`
 * Try to clean up the history, merge patches etc to make the history clean and linear (makes future updates easier)
