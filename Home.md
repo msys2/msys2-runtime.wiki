@@ -17,7 +17,7 @@
 * Cherry pick the patches from the old release branch over `git cherry-pick cygwin-A_B_C-release..msys2-A_B_C-release`
 * Try to clean up the history, merge patches etc to make the history clean and linear (makes future updates easier)
 * Create a new PR for merging `msys2-X_Y_Z-release-wip` into `msys2-X_Y_Z-release`
-* Include a range-diff in the PR description: `git diff-range cygwin-A_B_C-release..msys2-A_B_C-release msys2-X_Y_Z-release..msys2-X_Y_Z-release`
+* Include a range-diff in the PR description: `git range-diff cygwin-A_B_C-release..msys2-A_B_C-release msys2-X_Y_Z-release..msys2-X_Y_Z-release`
 * Merge the PR
 * Make the new branch `msys2-X_Y_Z-release` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
