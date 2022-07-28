@@ -4,6 +4,10 @@
 * For every cygwin release we have a branch named `msys2-X_Y_Z-release` which starts at the upstream release `cygwin-X_Y_Z-release` with our patches on top
 * The current default branch is the one used for creating the pacman package and development happens there.
 
+Branches:
+
+* `msys2-3_3_*` is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit
+
 ## New changes to an existing release
 
 * Commit to the current default branch
