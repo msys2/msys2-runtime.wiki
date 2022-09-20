@@ -1,6 +1,6 @@
 # Goal of this fork
 
-While we haven't put much work into it recently, our long term goal is to reduce the diff to cygwin and use cygwin as is (with some config tweaks) in MSYS2.
+While we haven't put much work into it recently, our long term goal is to reduce the diff to cygwin and use cygwin as is (with some default config tweaks) in MSYS2.
 
 # Branch overview
 
