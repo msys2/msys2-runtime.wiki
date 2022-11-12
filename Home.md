@@ -10,7 +10,7 @@ While we haven't put much work into it recently, our long term goal is to reduce
 
 Branches:
 
-* `msys2-3_3_*` is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
+* [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
 
 ## New changes to an existing release
 
