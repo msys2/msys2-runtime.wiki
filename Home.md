@@ -7,12 +7,13 @@ While we haven't put much work into it recently, our long term goal is to reduce
 # Branch overview
 
 * `cygwin/master` auto-syncs with cygwin upstream
-* For every cygwin release we have a branch named `msys2-X_Y_Z-release` which starts at the upstream release `cygwin-X_Y_Z-release` with our patches on top
+* For every cygwin release we have a branch named `msys2-X_Y_Z-release` which starts at the upstream release `cygwin-X_Y_Z-release` with our patches on top + some backports if needed
 * The current default branch is the one used for creating the pacman package and development happens there.
 
 Branches:
 
-* [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
+* [default] [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
+* [testing] [`msys2-3.4.1`](https://github.com/msys2/msys2-runtime/tree/msys2-3.4.1) Will become the next stable release once it receives some more testing.
 
 ## New changes to an existing release
 
