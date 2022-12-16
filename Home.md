@@ -1,19 +1,16 @@
 This repo is the source of the following MSYS2 package: https://github.com/msys2/MSYS2-packages/tree/master/msys2-runtime
 
-# Goal of this fork
-
 While we haven't put much work into it recently, our long term goal is to reduce the diff to cygwin and use cygwin as is (with some default config tweaks) in MSYS2.
 
-# Branch overview
+Forking strategy:
 
 * `cygwin/master` auto-syncs with cygwin upstream
-* For every cygwin release we have a branch named `msys2-X_Y_Z-release` which starts at the upstream release `cygwin-X_Y_Z-release` with our patches on top + some backports if needed
-* The current default branch is the one used for creating the pacman package and development happens there.
+* For every cygwin release we have a branch named `msys2-X.Y.Z` which starts at the upstream release `cygwin-X.Y.Z` with our patches on top + some backports if needed
 
 Branches:
 
-* [semi-supported] [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
-* [default] [`msys2-3.4.3`](https://github.com/msys2/msys2-runtime/tree/msys2-3.4.3) Is the current supported release
+* [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html)). This branch is semi-supported, for users that still require 32bit support.
+* The current default branch is the one used for creating the pacman package and the main development happens there.
 
 ## New changes to an existing release
 
@@ -22,13 +19,13 @@ Branches:
 
 ## Rebase on top of a new cygwin release
 
-* Checkout out the upstream release tag `git checkout cygwin-X_Y_Z-release`
-* Create a new branch `git checkout -b msys2-X_Y_Z-release` and push it
-* Create a new branch `git checkout -b msys2-X_Y_Z-release-wip`
-* Cherry pick the patches from the old release branch over `git cherry-pick cygwin-A_B_C-release..msys2-A_B_C-release`
+* Checkout out the upstream release tag `git checkout cygwin-X.Y.Z`
+* Create a new branch `git checkout -b msys2-X.Y.Z` and push it
+* Create a new branch `git checkout -b msys2-X.Y.Z-wip`
+* Cherry pick the patches from the old release branch over `git cherry-pick cygwin-A.B.C..msys2-A.B.C`
 * Try to clean up the history, merge patches etc to make the history clean and linear (makes future updates easier)
-* Create a new PR for merging `msys2-X_Y_Z-release-wip` into `msys2-X_Y_Z-release`
-* Include a range-diff in the PR description: `git range-diff cygwin-A_B_C-release..msys2-A_B_C-release msys2-X_Y_Z-release..msys2-X_Y_Z-release-wip`
+* Create a new PR for merging `msys2-X.Y.Z-wip` into `msys2-X.Y.Z`
+* Include a range-diff in the PR description: `git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..msys2-X.Y.Z-wip`
 * Merge the PR
-* Make the new branch `msys2-X_Y_Z-release` the default branch
+* Make the new branch `msys2-X.Y.Z` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
