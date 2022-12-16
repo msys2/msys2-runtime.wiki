@@ -12,8 +12,8 @@ While we haven't put much work into it recently, our long term goal is to reduce
 
 Branches:
 
-* [default] [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
-* [testing] [`msys2-3.4.1`](https://github.com/msys2/msys2-runtime/tree/msys2-3.4.1) Will become the next stable release once it receives some more testing.
+* [semi-supported] [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html))
+* [default] [`msys2-3.4.2`](https://github.com/msys2/msys2-runtime/tree/msys2-3.4.2) Is the current supported release
 
 ## New changes to an existing release
 
