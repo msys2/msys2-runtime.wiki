@@ -4,7 +4,7 @@ While we haven't put much work into it recently, our long term goal is to reduce
 
 Forking strategy:
 
-* `cygwin/master` auto-syncs with cygwin upstream
+* [`cygwin/master`](https://github.com/msys2/msys2-runtime/tree/cygwin/master) auto-syncs with cygwin upstream
 * For every cygwin release we have a branch named `msys2-X.Y.Z` which starts at the upstream release `cygwin-X.Y.Z` with our patches on top + some backports if needed
 
 Branches:
