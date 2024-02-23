@@ -9,8 +9,9 @@ Forking strategy:
 
 Branches:
 
-* [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html)). This branch is semi-supported, for users that still require 32bit support.
 * The current default branch is the one used for creating the pacman package and the main development happens there.
+* [`msys2-3.4.10`](https://github.com/msys2/msys2-runtime/tree/msys2-3.4.10) is the last branch supporting Windows 7, Windows 8, Server 2008 R2 and Server 2012 (see [details](https://cygwin.com/pipermail/cygwin-announce/2024-February/011524.html)). This branch is semi-supported.
+* [`msys2-3_3_6-release`](https://github.com/msys2/msys2-runtime/tree/msys2-3_3_6-release) is the last branch supporting Windows Vista, Windows Server 2008 and 32 bit (see [details](https://cygwin.com/pipermail/cygwin-announce/2021-October/010271.html)). This branch is semi-supported, for users that still require 32bit support.
 
 ## New changes to an existing release
 
