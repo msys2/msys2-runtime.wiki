@@ -26,7 +26,13 @@ Branches:
 * Cherry pick the patches from the old release branch over `git cherry-pick cygwin-A.B.C..msys2-A.B.C`
 * Try to clean up the history, merge patches etc to make the history clean and linear (makes future updates easier)
 * Create a new PR for merging `tentative/msys2-X.Y.Z` into `msys2-X.Y.Z`
-* Include a range-diff in the PR description: `git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z`
+* Include a range-diff in the PR description: 
+   ```
+   git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed '/^    /,/^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {
+   /^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {x;s/^\n//;i ```diff
+   p;x;i ```
+   b}; s/^    //;H;d;b}'
+   ```
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
