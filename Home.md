@@ -30,8 +30,8 @@ Branches:
    ```
    git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed '/^    /,/^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {
    /^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {x;s/^\n//;i ```diff
-   p;x;i ```
-   b}; s/^    //;H;d;b}'
+   p;z;x;i ```
+   b}; s/^    //;H;d}'
    ```
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
