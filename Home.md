@@ -29,8 +29,7 @@ Branches:
 * Include a range-diff in the PR description: 
    ```
    git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {
-   /^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ b2; $ b2; s/^    //;H;d};b
-   :2;x;s/^\n//;i ```diff
+   s/^    //;T2;H;${z;b2};d};b;:2;x;s/^\n//;i ```diff
    p;z;x;i ```
    '
    ```
