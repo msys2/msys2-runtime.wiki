@@ -28,10 +28,11 @@ Branches:
 * Create a new PR for merging `tentative/msys2-X.Y.Z` into `msys2-X.Y.Z`
 * Include a range-diff in the PR description: 
    ```
-   git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed '/^    /,/^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {
-   /^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {x;s/^\n//;i ```diff
+   git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ {
+   /^\([^ ]\| [^ ]\|  [^ ]\|   [^ ]\)/ b2; $ b2; s/^    //;H;d};b
+   :2;x;s/^\n//;i ```diff
    p;z;x;i ```
-   b}; s/^    //;H;d}'
+   '
    ```
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
