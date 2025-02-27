@@ -28,7 +28,7 @@ Branches:
 * Create a new PR for merging `tentative/msys2-X.Y.Z` into `msys2-X.Y.Z`
 * Include a range-diff in the PR description: 
    ```
-   git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^ \{0,3\}[^ ]/ {
+   git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^ \{0,3\}\([^ ]\|$\)/ {
    s/^    //;T2;H;${z;b2};d};b;:2;x;s/^\n//;i ```diff
    p;z;x;i ```
    '
