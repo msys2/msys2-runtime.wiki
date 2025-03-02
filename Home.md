@@ -26,15 +26,40 @@ Branches:
 * Cherry pick the patches from the old release branch over `git cherry-pick cygwin-A.B.C..msys2-A.B.C`
 * Try to clean up the history, merge patches etc to make the history clean and linear (makes future updates easier)
 * Create a new PR for merging `tentative/msys2-X.Y.Z` into `msys2-X.Y.Z`
-* Include a range-diff in the PR description: 
-   ````
-   git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^ \{0,3\}\([^ ]\|$\)/ {
-   s/^    /   /;T2;H;${z;b2};d};b3;:2;x;s/^\n//;i\
-      ```diff
-   p;z;x;i\
-      ```
-   :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /}
-   ````
+   * Include a range-diff in the PR description: 
+      ````
+      git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^ \{0,3\}\([^ ]\|$\)/ {
+      s/^    /   /;T2;H;${z;b2};d};b3;:2;x;s/^\n//;i\
+         ```diff
+      p;z;x;i\
+         ```
+      :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /}
+      ````
+   * example script using gh cli
+      ```bash
+      #!/bin/bash -ex
+      
+      set -o pipefail
+      
+      oldver="$1"
+      newver="$2"
+      
+      git push upstream msys2-${newver} +tentative/msys2-${newver}
+      
+      rangediffcmd="git range-diff --creation-factor=80 cygwin-${oldver}..msys2-${oldver} msys2-${newver}..tentative/msys2-${newver}"
+      
+      $rangediffcmd | sed -e '1i\
+      context: https://github.com/msys2/msys2-runtime/compare/cygwin-'"${oldver}...cygwin-${newver}"'\
+      \
+      <details><summary>'"${rangediffcmd}"'</summary>\
+      
+      /^    /,/^ \{0,3\}\([^ ]\|$\)/ {
+      s/^    /   /;T2;H;${z;b2};d};b3;:2;x;s/^\n//;i\
+         ```diff
+      p;z;x;i\
+         ```
+      :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /};$a\
+      </details>' | gh pr create --title "Rebase to Cygwin v${newver}" -B msys2-${newver} -H tentative/msys2-${newver} -F -
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
