@@ -27,12 +27,14 @@ Branches:
 * Try to clean up the history, merge patches etc to make the history clean and linear (makes future updates easier)
 * Create a new PR for merging `tentative/msys2-X.Y.Z` into `msys2-X.Y.Z`
 * Include a range-diff in the PR description: 
-   ```
+   ````
    git range-diff cygwin-A.B.C..msys2-A.B.C msys2-X.Y.Z..tentative/msys2-X.Y.Z | sed -e '/^    /,/^ \{0,3\}\([^ ]\|$\)/ {
-   s/^    //;T2;H;${z;b2};d};b;:2;x;s/^\n//;i ```diff
-   p;z;x;i ```
-   '
-   ```
+   s/^    /   /;T2;H;${z;b2};d};b3;:2;x;s/^\n//;i\
+      ```diff
+   p;z;x;i\
+      ```
+   :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /}
+   ````
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
