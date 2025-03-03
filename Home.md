@@ -41,6 +41,15 @@ Branches:
       
       set -o pipefail
       
+      if [ "$#" -eq 3 ]; then
+        prnum="$1"
+        shift
+      fi
+      
+      if [ "$#" -ne 2 ]; then
+        echo "Usage: $0 [existing pr number] oldversion newversion" >&2
+        exit 1
+      fi
       oldver="$1"
       newver="$2"
       
@@ -59,7 +68,11 @@ Branches:
       p;z;x;i\
          ```
       :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /};$a\
-      </details>' | gh pr create --title "Rebase to Cygwin v${newver}" -B msys2-${newver} -H tentative/msys2-${newver} -F -
+      </details>' | if [ -n "$prnum" ]; then
+        gh pr edit "$prnum" -F -
+      else
+        gh pr create --title "Rebase to Cygwin v${newver}" -B msys2-${newver} -H tentative/msys2-${newver} -F -
+      fi
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
