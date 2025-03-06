@@ -33,7 +33,7 @@ Branches:
          ```diff
       p;z;x;i\
          ```
-      :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /}
+      :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/s/ */* /
       ````
    * example script using gh cli
       ```bash
@@ -67,12 +67,13 @@ Branches:
          ```diff
       p;z;x;i\
          ```
-      :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/{s/ */* /};$a\
+      :3;/^ \{0,3\}\(-\|[1-9][0-9]*\):/s/ */* /;$a\
       </details>' | if [ -n "$prnum" ]; then
         gh pr edit "$prnum" -F -
       else
         gh pr create --title "Rebase to Cygwin v${newver}" -B msys2-${newver} -H tentative/msys2-${newver} -F -
       fi
+      ```
 * Merge the PR
 * Make the new branch `msys2-X.Y.Z` the default branch
 * Follow the instructions in the msys2-runtime packages to update the PKGBUILD etc.
